@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <title>Nova — AI Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><span>NOVA</span><span class="brand-tag">AI</span></div>
+      <button class="new-chat" id="newChat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
+      <div class="side-label">YOUR SPACE</div>
+      <div class="history" id="history"></div>
+      <div class="sidebar-bottom">
+        <div class="status-row"><span class="status-dot"></span><span id="apiStatus">Checking connection…</span></div>
+        <button class="settings-link" id="settingsBtn">⚙ <span>Settings</span></button>
+        <div class="profile"><div class="avatar">Y</div><div><b>You</b><small>Personal workspace</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="model-pill"><span class="sparkle">✦</span> Nova Assistant <span class="chevron">⌄</span></div>
+        <div class="top-actions"><span class="secure"><span>●</span> Private session</span><button class="icon-btn" id="clearBtn" title="Clear chat">⟲</button></div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><div class="orb-core">✦</div></div>
+          <div class="eyebrow"><span></span> YOUR AI, READY WHEN YOU ARE</div>
+          <h1>What can I help<br><em>you create?</em></h1>
+          <p>Ideas, answers, code, plans — let's make something happen.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me build a website from scratch."><span class="suggestion-icon purple">⌘</span><span><b>Build something</b><small>Code, websites & projects</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Explain a difficult topic in a simple way, with examples."><span class="suggestion-icon blue">✧</span><span><b>Learn something</b><small>Understand any topic</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me brainstorm creative business ideas."><span class="suggestion-icon orange">↗</span><span><b>Brainstorm ideas</b><small>Turn thoughts into plans</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me write something clear and compelling."><span class="suggestion-icon green">✎</span><span><b>Write with me</b><small>Drafts, stories & more</small></span><span class="arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Message Nova..." autocomplete="off"></textarea>
+          <div class="composer-tools"><div class="composer-hint"><span>↵</span> to send · <span>⇧ ↵</span> for new line</div><button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <div class="disclaimer">Nova can make mistakes. Check important information.</div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-head"><div><span class="eyebrow">PREFERENCES</span><h2>Chat settings</h2></div><button class="icon-btn">✕</button></form>
+    <label for="systemPrompt">Assistant instructions</label>
+    <textarea id="systemPrompt" rows="5">You are Nova, a helpful, friendly, clear AI assistant. Be accurate and explain things simply.</textarea>
+    <p class="dialog-note">These instructions apply to new messages in this chat.</p>
+    <button class="primary-btn" id="saveSettings">Save preferences</button>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
