@@ -1,0 +1,2 @@
+# novaai
+ai for project
